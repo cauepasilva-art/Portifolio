@@ -1,0 +1,539 @@
+
+
+/* =========================================
+   1. FONTES PERSONALIZADAS
+========================================= */
+
+
+@font-face {
+    font-family: "FonteEditorial";
+    src: local("Georgia");
+    font-weight: normal;
+}
+
+
+/* =========================================
+   2. CONFIGURAÇÕES GERAIS E CORES
+========================================= */
+
+
+:root {
+    --bege: #F3EEE5;
+    --vinho: #642F3B;
+    --marrom: #604536;
+    --preto: #252321;
+    --dourado: #B69A69;
+    --branco: #FFFFFF;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: "FonteEditorial", Georgia, serif;
+    background-color: var(--bege);
+    color: var(--preto);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   3. CABEÇALHO E MENU
+========================================= */
+
+
+.cabecalho {
+    background-color: rgba(243, 238, 229, 0.96);
+    padding: 22px 8%;
+    border-bottom: 1px solid rgba(100, 47, 59, 0.2);
+}
+
+
+.navegacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+
+.logo {
+    color: var(--vinho);
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+
+.menu {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+
+.menu a {
+    color: var(--preto);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+
+.menu a:hover {
+    color: var(--vinho);
+}
+
+
+/* =========================================
+   4. APRESENTAÇÃO INICIAL
+========================================= */
+
+
+.hero {
+    min-height: 600px;
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+
+
+    /* Múltiplos backgrounds */
+    background:
+        linear-gradient(
+            120deg,
+            rgba(243, 238, 229, 0.97),
+            rgba(243, 238, 229, 0.78)
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(182, 154, 105, 0.4),
+            transparent 50%
+        );
+}
+
+
+.identificacao,
+.numero-secao {
+    color: var(--vinho);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+
+.hero h1 {
+    color: var(--marrom);
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    margin: 20px 0 10px;
+}
+
+
+.hero h2 {
+    color: var(--vinho);
+    font-size: 23px;
+    font-weight: normal;
+}
+
+
+.hero p {
+    max-width: 520px;
+    margin: 25px 0;
+}
+
+
+.hero-imagem img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border: 5px solid var(--branco);
+    box-shadow: 0 15px 35px rgba(37, 35, 33, 0.15);
+    animation: entradaImagem 1.2s ease;
+}
+
+
+/* =========================================
+   5. BOTÕES E GRADIENTES
+========================================= */
+
+
+.botao {
+    display: inline-block;
+    padding: 13px 25px;
+    text-decoration: none;
+    color: var(--branco);
+
+
+    /* Gradiente no botão */
+    background: linear-gradient(
+        120deg,
+        var(--vinho),
+        var(--marrom)
+    );
+
+
+    border-radius: 3px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+.botao:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(100, 47, 59, 0.25);
+}
+
+
+/* =========================================
+   6. SEÇÕES GERAIS
+========================================= */
+
+
+.secao {
+    padding: 85px 10%;
+}
+
+
+.secao h2 {
+    font-size: 36px;
+    color: var(--marrom);
+    margin: 12px 0 30px;
+}
+
+
+.secao p {
+    color: var(--preto);
+}
+
+
+.sobre {
+    background-color: var(--branco);
+}
+
+
+/* CSS COLUMNS */
+.biografia {
+    column-count: 2;
+    column-gap: 50px;
+}
+
+
+.biografia p {
+    margin-bottom: 20px;
+    break-inside: avoid;
+}
+
+
+/* =========================================
+   7. FORMAÇÃO MUSICAL
+========================================= */
+
+
+.formacao {
+    background-color: var(--bege);
+}
+
+
+.card-formacao {
+    padding: 35px;
+    background: var(--branco);
+    border-left: 5px solid var(--vinho);
+    border-image: linear-gradient(
+        to bottom,
+        var(--vinho),
+        var(--dourado)
+    ) 1;
+    transition: transform 0.3s ease;
+}
+
+
+.card-formacao:hover {
+    transform: translateX(8px);
+}
+
+
+.data {
+    color: var(--dourado);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+.card-formacao h3 {
+    color: var(--vinho);
+    margin: 12px 0;
+    font-size: 23px;
+}
+
+
+/* =========================================
+   8. REPERTÓRIO
+========================================= */
+
+
+.repertorio {
+    background-color: var(--branco);
+}
+
+
+.introducao {
+    margin-bottom: 35px;
+}
+
+
+.grade-repertorio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+.card {
+    padding: 30px;
+    background: var(--bege);
+    border: 1px solid rgba(100, 47, 59, 0.15);
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+
+.card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 12px 25px rgba(37, 35, 33, 0.12);
+}
+
+
+.card span {
+    color: var(--dourado);
+    font-size: 25px;
+}
+
+
+.card h3 {
+    color: var(--vinho);
+    margin: 15px 0;
+}
+
+
+.compositores {
+    margin-top: 50px;
+    padding: 30px;
+    border-top: 1px solid var(--dourado);
+}
+
+
+.compositores h3 {
+    color: var(--marrom);
+    margin-bottom: 15px;
+}
+
+
+.compositores ul {
+    columns: 2;
+    column-gap: 40px;
+    padding-left: 20px;
+}
+
+
+/* =========================================
+   9. OBJETIVOS
+========================================= */
+
+
+.objetivos {
+    background-color: #E9E0D3;
+}
+
+
+.objetivo-conteudo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+
+.objetivo-conteudo article {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-bottom: 3px solid var(--vinho);
+    transition: transform 0.3s ease;
+}
+
+
+.objetivo-conteudo article:hover {
+    transform: translateY(-5px);
+}
+
+
+.objetivo-conteudo h3 {
+    color: var(--vinho);
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   10. CONTATO
+========================================= */
+
+
+.contato {
+    background-color: var(--branco);
+}
+
+
+.contato p {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   11. RODAPÉ
+========================================= */
+
+
+.rodape {
+    padding: 45px 10%;
+    text-align: center;
+    color: var(--branco);
+
+
+    /* Terceiro gradiente */
+    background: linear-gradient(
+        120deg,
+        var(--marrom),
+        var(--vinho),
+        #38252B
+    );
+}
+
+
+.rodape p {
+    margin-bottom: 8px;
+}
+
+
+.botao-imprimir {
+    padding: 10px 20px;
+    margin: 15px;
+    border: 1px solid var(--dourado);
+    color: var(--branco);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+.botao-imprimir:hover {
+    background-color: rgba(182, 154, 105, 0.3);
+}
+
+
+.creditos {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* =========================================
+   12. ANIMAÇÕES
+========================================= */
+
+
+@keyframes entradaImagem {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   13. RESPONSIVIDADE
+========================================= */
+
+
+@media (max-width: 850px) {
+
+
+    .navegacao {
+        flex-direction: column;
+    }
+
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+
+    .hero-imagem {
+        max-width: 500px;
+    }
+
+
+    .grade-repertorio {
+        grid-template-columns: 1fr;
+    }
+
+
+    .biografia {
+        column-count: 1;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+
+    .secao {
+        padding: 55px 7%;
+    }
+
+
+    .hero {
+        padding: 55px 7%;
+    }
+
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+
+    .objetivo-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+
+    .menu {
+        gap: 10px;
+        font-size: 13px;
+    }
+}
+
+
+
